@@ -1,0 +1,66 @@
+\section{What the bounds mean for an audit}\label{sec:numerics}
+
+\subsection{Two policies with the same chance of a retry}
+
+At equal visibility compare a fraction $d$ with budget $M$ and the rest with one trial to the censored geometric law (\ref{eq:geo}) with $e=d$. The second policy has a nearly constant apparent ratio (Figure~\ref{fig:odds}A). A single trial with that baseline-dependent ratio reproduces the response wherever the ratio is allowed. For example, with $F=(1-d)z+d z^2$ the necessary ratio is $1+d/\{1-d(1-z)\}$, uniformly close to one for small $d$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{plot.pdf}
+\caption{Audit design. A, apparent inclusion ratios at $M=5,d=0.4$. All extra budgets equal five on the black solid line. The dashed geometric curve nearly coincides with a single trial at ratio $5/3$ (grey). B, necessary number of studies from (\ref{eq:n}) at size 0.05 and power 0.80 for the geometric example, $L\ge5/3$. C, probability of finding a conversion in the fixed retry archive (solid, point at 14) and in new geometric studies with $e=0.1$ (dashed). D, 95\% lower limits for the retry archive with true $d=0.4$. Shaded ceilings $L<2$ are invalid since $\lambda=2$.}\label{fig:odds}
+\par\medskip
+\begin{flushleft}
+\textbf{Alt text:} In A two curves nearly overlap and one rises. In B the lower bounds grow by orders of magnitude with the cap. In C the archive reaches 95\% by 14 records. In D ceilings below two are invalid. Both limits fall to zero near 4.72.
+\end{flushleft}
+\end{figure}
+
+Even with perfectly observed $Z$, inequality (\ref{eq:n}) at $d=0.1$ requires at least 96,000 studies for a cap of two and 15,116,544 for a cap of three, at the errors in Figure~\ref{fig:odds}. At five attempts a baseline-dependent shift of at most $(0.1)^5/0.9$ in budget probability erases the contrast altogether. These numbers apply to the specified pair. A policy that puts all extra opportunities at the cap can be considerably easier to detect.
+
+\subsection{Finite samples}
+
+We simulated directly from the visible table, with $Z$ equally likely at the 32 midpoints of equal subintervals of $[0,1]$. A boundary design divides each point's distance to the nearer endpoint by 50. A single-baseline control fixes $z=1/2$. All comparisons on a given replicate used the same table. We kept binary outcomes including ties. Each of 39 settings used 1,600 replicates and nominal level 0.05. The largest pointwise Monte Carlo standard error for a rejection probability is 0.0125. These are computational comparisons, with no inference about historical archives.
+
+We compared the maximum cross-product and directional trend tests to two information benchmarks. Given $\lambda$, the archived failures in each interior stratum have independent binomial null laws conditional on the totals, with odds $w_t/\lambda$. Use the lower tail of their sum. The other benchmark knows the actual alternative and uses the likelihood ratio conditional on the same margins as (\ref{eq:conditional}). Its score is
+\[
+ \sum_t X_t\log\left\{\frac{\Pr_{\rm alt}(Y=1,T=t)}
+ {w_t\Pr_{\rm alt}(Y=0,T=t)}\right\}.
+\]
+This is the most powerful ordering for a specified alternative at fixed margins. We rounded its coefficients to eight decimals for simulation. On null tables the score targets $d=0.1$, budget five and $\lambda=2$ with the corresponding baseline law.
+
+For each conditional test we used 199 null draws and the correction in Section~\ref{sec:conditional}. To sample (\ref{eq:conditional}), multiply all odds by the same factor, chosen to match the total in expectation. Generate independent binomials except in a stratum of largest variance. Set its count by subtraction and accept the vector with probability equal to the required count's binomial mass divided by the modal mass, assigning zero to impossible counts. This gives precisely the required weighting because the common tilt cancels. The simulations use floating point arithmetic. An independent implementation uses integer weights for direct enumeration or sampling. For example, at $(m_1,m_2,m_3)=(3,4,5)$ and $h=6$ the exact null rejection probability for the maximum statistic is $2242/61777$.
+
+Table~\ref{tab:power} shows that knowing the relative visibility can be decisive. For the difficult geometric policies, even the benchmark that knows the alternative but conditions on $h$ often gains little over size. For the fixed budget mixture, the trend can come close to that benchmark. With a 10\% budget-twenty group and 2,000 studies the trend rejected in 82--84\% of replicates across 19, 20 and 21 reruns, while the maximum statistic rejected in 13--15\%. In contrast, the trend rejected in only 4.6--6.4\% with a 40\% budget-three group at 3, 4, 6, 9 and 20 reruns. Identification is a worst-case guarantee about different population laws. There is no corresponding jump in power required at the threshold.
+
+For comparison we implemented the fitted residual test with $L=3$, using the first $\min(M,R)$ restrictions. It rejected in 1,267 of 1,600 replicates with $n=2000$, $R=5$, $\lambda=2$ and a 40\% budget-twenty group, and zero times in the other 38 settings. In the high-rejection case the test can exploit the upper bound on the ratio even with fewer than $M$ reruns. We also retained the Bonferroni combination of cross-product and trend in the replication results. The matched benchmark and nine additional settings around the rerun thresholds were added after the initial comparison. All settings are retained. OpenAI Codex (GPT-6) implemented and ran the simulations and matching experiment.
+
+\ifdefined\insertpower\insertpower\fi
+\paragraph{Failures of the assumptions.}
+At $z=1/2$, $d=0.4$ and $M=5$ with a fixed extra budget, equal visibility and five reruns, the matched conditional statistic was constant. When $z$ is fixed, all the conditional log weights are identical. With the boundary design, 2,000 studies, $R=5$, $d=0.4$, $M=5$ and $\lambda=2$, the trend detected the fixed mixture only 151 times in 1,600. A variable ratio can instead create false alarms. Under one trial with $\lambda(z)=1+2z$, the original midpoint design, 2,000 studies and five reruns, trend rejected 1,374 times in 1,600 (85.9\%). Giving the original run failure probability $z^2$ while keeping reruns at $z$ and visibility equal yielded 394 cross-product rejections and no trend rejections. This assignment mismatch gives exactly the same response as a two-attempt budget for everyone. Calibration depends on defending a shared randomisation law and a common visibility ratio.
+
+\subsection{A controlled archive with recorded first attempts}
+
+We ran a randomised greedy algorithm on paths with $2j$ vertices. Shuffle the edges and accept each in turn if neither endpoint is covered. Success means a perfect matching. If $p_j$ is the success probability, conditioning on the first edge gives
+\[
+ p_0=1,\qquad p_j=\frac{1}{2j-1}\sum_{k=1}^{j}p_{k-1}p_{j-k}.
+\]
+Only odd edge positions leave two even subpaths, and their induced edge orders are independent. Exhaustive enumeration through eight vertices agreed with the recursion. Single-trial failure probabilities range from 0.333 to 0.975 for $j=2,\ldots,11$.
+
+We generated 20,000 studies in each of two regimes, choosing $j$ uniformly from these ten values. Include every success and a random half of failures. In the first regime every study ran once. Of 12,171 visible studies, 7,885 failed (64.8\%). Five fresh runs per visible study gave 46,057 failures out of 60,855 (75.7\%). Thus even with no retries, reruns have an appreciably higher failure rate.
+
+In the second regime, independently offer five attempts with probability 0.4 and otherwise one. Stop on success. Of 8,027 studies offered retries, 6,333 retried and 2,601 changed an initial failure to a success. All conversions were visible by design. Among the 13,386 visible studies, the first-attempt and retained failure counts were 9,135 and 6,534. Five fresh runs per visible study gave 50,287 failures. Recording the first trial exposes these conversions directly. The complete frame also distinguishes the chance of being offered a retry from actually retrying. For comparison, if $\bar F$ is the mean preselection failure probability from the recursion and the budget law, the theoretical visible failure proportion is $\bar F/(2-\bar F)$, giving 0.648 and 0.488 in the two regimes.
+
+\paragraph{Applying the tests.}
+Table~\ref{tab:archive} reports the interior strata of both archives. The forced totals $T=0,6$ contributed 180 and 4,301 studies in the first, 249 and 3,743 in the second. In this one archive neither test fixing $h$ detected retries in 66,930 reruns. Trend rejected in 72.68\% of new tables from the same design. For these two realised tables we summed the conditional masses with integer arithmetic. At each sum of the last two counts, the trend tail and the strict cross-product inequalities reduce to intervals of the penultimate count. We rounded each tilted binomial mass down to a multiple of $10^{-20}$. The shortfall from the exact probability of $h$, divided by that probability, bounds the error of a conditional tail. All reported conditional $p$-value brackets have width below $10^{-15}$. For (\ref{eq:ceil}) we used exact probability generating functions.
+
+Fixing $h$ discarded evidence. The actual visibility ratio was 2 in both archives. Even allowing any ratio up to 3, the retry sample has a striking deficit of archived failures. At 5\% the crossing of $p_\Gamma$ lies in $[4.7195,4.7196]$ for this sample and $[1.9832,1.9833]$ for the control. With grid spacing 0.0001 from 1 to 6, the retry sample gives lower limits on $d$ of 0.33994, 0.14329 and zero at ceilings 2, 3 and 5 respectively, rounded for display. The control gives zero throughout these choices. At ceiling two, allowing ten attempts lowers the retry limit to 0.15108. Incorrectly assuming just two attempts gives 0.57623, above the true 0.4 (Figure~\ref{fig:odds}D shows the two valid caps).
+
+\ifdefined\insertarchive\insertarchive\fi
+\paragraph{Repeated sampling.}
+We generated 10,000 new tables per law using exact path probabilities rounded for sampling. We fixed the visible sample sizes as above and added a one-trial control at ratio three with 12,171 visible studies. Each comparison used 999 calibration draws and the plus-one rule. The largest pointwise Monte Carlo standard error is 0.005. In the retry design Trend usually detected search, while Cross missed it about three times in four. Known and Ceiling 3 rejected on every repeat in this design. Such empirical frequencies do not imply certain detection. All applications of the tests to these archives and the repeat experiments were devised after seeing the original aggregate counts.
+
+\paragraph{Sampling first records.}
+For $C$ conversions among $N$ visible studies, a simple random sample without replacement of size $m$ finds at least one with probability
+\[
+ 1-\binom{N-C}{m}/\binom Nm .
+\]
+In the retry sample the first sizes reaching 80\% and 95\% were eight and fourteen, with probabilities 0.82253 and 0.95151. Fourteen new independent visible studies instead give 0.95099 using (\ref{eq:log}) averaged under the visible law. For the midpoint design with $M=5$, equal visibility and geometric continuation 0.1, the chance at fourteen is only 0.220 (Figure~\ref{fig:odds}C). It takes 170 records for 95\%, also after applying the exact cancellation (\ref{eq:transfer}) that defeats reruns. Thus the yield of logging depends on the prevalence of actual conversions.

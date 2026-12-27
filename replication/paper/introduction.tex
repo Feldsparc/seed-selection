@@ -1,0 +1,16 @@
+\section{Introduction}
+
+Should an auditor pay for more reruns or retrieve the original first attempts? Suppose a randomised calculation just clears a threshold. On rerunning with fresh seeds, one trial in four succeeds. This measures sensitivity. What does it tell us about the choice of the reported seed?
+
+An investigator may try more than once. Success can also increase a study's chance of appearing in an archive. These mechanisms can agree even if the rerun distribution is known. The smaller of two independent uniform percentiles has density $2(1-u)$ at $u$. One percentile retained with probability $1-u$ has the same visible density.
+
+Suppose instead that passing a threshold multiplies the chance of inclusion by an unknown constant. The odds change induced by retries may vary with study difficulty. We learn about this variation through factorial moments of rerun counts. With independent attempt budgets capped at $M$, detecting a positive share with extra opportunities requires $M$ reruns in the worst case. Recovering that share takes $2M-1$. For the converses we perturb the budget polynomial and the distribution of difficulty together, preserving every observable probability.
+
+A censored geometric budget can imitate selective publication to order $M-1$ in the retry share. An exact conditional test attains the resulting slow detection rate. A small transfer of budget probability can erase the difference completely. We show how sampling first outcomes changes these limits and how a documented visibility ceiling can support inference even without a common ratio. We make no inference about conduct in historical studies.
+
+\paragraph{Related work.}
+\citet{bethard} documents seed practices, \citet{luijken} discuss detecting outlying seeds by rerunning simulations, and \citet[Section~7.6]{bao} simulate selecting favourable runs. \citet{ak} use replications and meta-studies to identify publication selection. \citet{brodeur} observe earlier manuscripts. \citet[Section~2.3]{elliott} explain confounding in tests on published $p$-values. \citet[Theorem~6]{cai} identify publication counterfactuals under normality and threshold restrictions. Here the auditor repeats the randomisation on fixed inputs.
+
+\citet{mathur} studies selection within and across studies. \citet{mv} vary a publication ratio in sensitivity analyses of pooled effects. \citet[Section~2.3]{small} compute exact sensitivity bounds for matched studies using sums of independent binary terms. We relate an apparent visibility ratio to a retry probability under a finite cap.
+
+Geometric opportunities appear in \citet{mc}. Their odds transformation is classical \citep{mo}. Our detection rate comes from the discrepancy left by censoring, a different mechanism from merging mixture components \citep{heinrich}. We use binomial mixture moments \citep{wood} and latent regressor moment reconstruction \citep{hausman}. The $2m-1$ threshold of \citet{vs} concerns $m$ component laws observed in conditionally independent, identically distributed groups. Our mixing law can be continuous and the archived trial has a different response curve. We recover a policy parameter without identifying the mixing law.

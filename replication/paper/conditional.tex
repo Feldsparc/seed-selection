@@ -1,0 +1,30 @@
+\section{An exact conditional test}\label{sec:conditional}
+
+The residual test uses distribution-free error bounds that can be conservative. A conditional procedure also attains (\ref{eq:rate}) for fixed $R\ge M$ and needs neither the cap nor a bound on the ratio for calibration.
+
+Under no search and $0<z<1$, the rerun log odds of failure are $\log\{z/(1-z)\}$. The archived log odds are smaller by $\log\lambda$. This is a Rasch model with a study effect and just one item contrast. Conditioning out the study effect and comparing item parameters across total scores is classical \citep{andersen}. \citet{ponocny} develops conditional goodness-of-fit tests fixing both sets of margins. Here the reruns have identical item parameters, so we can pool their margins. The question is how much sensitivity to a retry budget survives this conditioning.
+
+Let $T=Y+K$. For each $t=1,\ldots,R$ let $m_t$ count studies with $T=t$ and let $X_t$ count their archived failures. The endpoints force $Y$ and can be omitted. Under no search the conditional odds of $Y=1$ given $T=t$ are
+\[
+  \frac{t}{\lambda(R+1-t)}.
+\]
+Indeed the binomial coefficients have ratio $t/(R+1-t)$, and the factors involving $z$ cancel pointwise. The formula therefore holds after integrating over $H$ whenever the stratum has positive probability. Given the totals the $X_t$ are independent binomials. Conditioning also on $h=\sum_t X_t$ removes $\lambda$. For $0\le x_t\le m_t$ with $\sum_t x_t=h$, the conditional mass is proportional to
+\begin{equation}\label{eq:conditional}
+ \prod_{t=1}^R {m_t\choose x_t} w_t^{x_t},
+ \qquad w_t=\frac{t}{R+1-t}.
+\end{equation}
+This is a conditional Bernoulli law of the form used in rejective sampling \citep{bertail}. Write $u_t=t/(R+1)$ and
+\[
+ \widehat a_t=(1-u_t)X_t/n,\qquad
+ \widehat f_t=u_t(m_t-X_t)/n,\qquad
+ \widehat V_{st}=\widehat a_s\widehat f_t-\widehat a_t\widehat f_s .
+\]
+Our test uses the upper tail of $\max_{s<t}|\widehat V_{st}|$ under (\ref{eq:conditional}). For $R=1$ take the statistic to be zero. Include ties. Enumeration gives conditional level at most $\alpha$. With $S$ independent null tables one may instead use one plus the number of null statistics at least as large as observed, divided by $S+1$. Exchangeability gives the same level guarantee. This is direct conditional Monte Carlo sampling in the terminology of \citet[Section~3.1]{hemerik}. A prespecified directional alternative can also use the upper tail of $-\sum_t tX_t$, which emphasises studies whose reruns fail often yet whose archived trials succeed. This direction need not follow from search. For example, $F=z^2$ under equal visibility has apparent visibility ratio $(1+z)/z$, decreasing with $z$.
+
+\begin{proposition}\label{prop:conditional}
+For fixed $R\ge M$, the maximum cross-product test attains the separation order of Theorem~\ref{th:rate}, both with full enumeration and with a fixed number $S$ of conditional draws satisfying $1/(S+1)\le\alpha$.
+\end{proposition}
+
+Appendix~\ref{app:conditional} relates the cross-products to the fitted residuals and bounds their conditional variance for every set of margins.
+
+The conditional test discards evidence from the overall fraction of archived failures. That fraction is informative when $\lambda$ is known or tightly bounded. If the cap is understated, validity under no search survives, but recovery and uniform power need not. The rate statement for the maximum statistic holds for fixed $R$. With a growing number available, one may prespecify a fixed subset of reruns large enough to cover the cap.

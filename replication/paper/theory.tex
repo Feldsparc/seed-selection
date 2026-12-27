@@ -1,0 +1,82 @@
+\section{A selected trial and fresh reruns}\label{sec:model}
+
+Fix a success criterion before drawing any seeds. A study has a failure probability $Z=z\in[0,1]$ under its own randomisation law. Conditional on the study, successive trials and the auditor's fresh reruns are independent draws under this law. A budget $B$ counts opportunities, including the initial trial. Its distribution $\mathbf{b}$ on $\{1,\ldots,M\}$ is common across studies and independent of the study and trial draws before selection. The cap $M\ge2$ is assumed known. A study reports success if any of its $B$ trials succeeds. This rule covers taking the best result and stopping at the first success when we retain only the threshold indicator. We call $B>1$ search. In the early stopping interpretation $d=1-b_1$ measures willingness to retry, while the probability of actually retrying given $z$ is $zd$.
+
+A study enters the archive with probability $p$ on failure and $\lambda p$ on success. The baseline $p>0$ may depend on the study, with $\lambda p\le1$. Conditional on the study and the reported outcome, inclusion is independent of budget and history. We assume a common unknown relative probability $1\le\lambda\le L$ with fixed $1<L<\infty$. It can represent publication, deposit or inclusion in a reproduction exercise. Only the aggregate relative probability matters.
+
+Write $H$ for the distribution of $Z$ among visible studies. We impose no parametric shape on $H$. For identification we require at least $M$ distinct support points in $(0,1)$, allowing additional mass at either endpoint. Define
+\begin{equation}\label{eq:g}
+ F(z)=\sum_{k=1}^M b_k z^k,\qquad
+ D(z)=\lambda+(1-\lambda)F(z),\qquad g(z)=F(z)/D(z).
+\end{equation}
+Conditional on visibility and $Z=z$, the archived failure indicator $Y$ has parameter $\Pr(Y=1\mid z)=g(z)$ by Bayes' rule. The $R$ fresh reruns yield a failure count $K$ with binomial law $(R,z)$ independent of $Y$ given $z$. Our observations are $n$ independent copies of $(Y,K)$, with $n$ fixed. Different underlying populations can have the same $H$. For example, take $p=1/\lambda$ and a population law proportional to $H(dz)/D(z)$. Its visible law is $H$. Hence all the constructions below are feasible with positive inclusion.
+
+For $0\le j\le R$, let $U_j={K\choose j}/{R\choose j}$. Counting subsets of failures gives $E(U_j\mid z)=z^j$. Thus the joint table determines
+\begin{equation}\label{eq:mom}
+ A_j=E U_j=\int z^j\,dH,\qquad B_j=E(YU_j)=\int z^j g(z)\,dH.
+\end{equation}
+Conversely each binomial cell probability is a polynomial of degree at most $R$, so these moments determine the table. The archived indicator supplies a second sequence with the same unknown mixing distribution. We do not seek to recover that distribution.
+
+\section{How many reruns identify search?}\label{sec:ident}
+
+\begin{theorem}\label{th:thresholds}
+Under the common independent budget and visibility assumptions, the least $R$ that identifies whether $d=0$ for all admissible laws is $M$. The least $R$ that identifies the value of $d$ is $2M-1$. At this second threshold the whole budget law and $\lambda$ are identified. Both lower bounds hold with continuous densities positive throughout a common interior interval. With only $M-1$ distinct interior support points, even the first decision can fail with $Z$ observed.
+\end{theorem}
+
+Equal population tables must force equal answers, regardless of finite-sample power. See Appendix~\ref{app:ident}.
+
+A candidate budget polynomial $G$ and ratio $t$ give $E_t(z)=t+(1-t)G(z)$. For every $j$ with $j+\deg G\le R$ the table supplies
+\begin{equation}\label{eq:res}
+ E\!\left[Z^j\{Y E_t(Z)-G(Z)\}\right]
+ =\int z^j\,\frac{tF(z)-\lambda G(z)+(\lambda-t)F(z)G(z)}{D(z)}\,dH(z).
+\end{equation}
+The left side uses only (\ref{eq:mom}). It must vanish if the candidate generates the table, even with a different mixing law.
+
+For a single-trial candidate, $G(z)=z$. Then the numerator vanishes at 0 and 1, leaving a polynomial of degree at most $M-1$ after division by $z(1-z)$. A panel of length $M$ supplies enough restrictions to test against this very polynomial. For general candidates, nonnegativity of the budget coefficients bounds the number of sign changes of the numerator. A panel of length $2M-1$ then suffices to rule out any distinct response curve.
+
+\input{corollary}
+\section{Detection with an imperfect budget model}\label{sec:rate}
+
+A realistic concern is that investigators allocate more attempts to harder problems. Given the study, let the budget law $\mathbf{b}_z$ depend only on its failure probability $z$. Keep the budget independent of its trial draws. Assume that its total variation distance from some single vector $\mathbf{b}$ is at most $\epsilon$ at every baseline in the underlying population. In this extension the target $d$ is the population probability of more than one opportunity before selection. Thus $|d-(1-b_1)|\le\epsilon$. The null means exactly one trial almost surely. We retain common relative visibility. Conditional on $z$ the value of $F$ in (\ref{eq:g}) now uses $\mathbf{b}_z$.
+
+Define $\mathbf{v}(z)=(1,z,\ldots,z^{M-1})^\top$. For uniform power assume
+\begin{equation}\label{eq:thick}
+  E_H[Z(1-Z)\mathbf{v}(Z)\mathbf{v}(Z)^\top]\succeq c I,\qquad c>0 .
+\end{equation}
+Pointwise positive definiteness follows from the support condition. A common lower bound is stronger and may be very small. Endpoints contribute zero. For the midpoint design in Section~\ref{sec:numerics}, the smallest eigenvalue is approximately $2.50\times10^{-7}$ for $M=5$ and $7.18\times10^{-31}$ for $M=20$ in this monomial basis. At $M=5$ concentrating the points near the boundaries lowers it to $2.61\times10^{-14}$. Finite-sample power therefore needs separate study.
+
+Let $\Theta_\epsilon$ be the class of models above satisfying (\ref{eq:thick}). For fixed errors $\alpha,\beta>0$ with $\alpha+\beta<1$, define the minimax separation as the infimum of $\delta>0$ for which a test $\phi$ satisfies
+\[
+ \sup_{\theta\in\Theta_\epsilon:\,d=0} E_\theta\phi\le\alpha,\qquad
+ \sup_{\theta\in\Theta_\epsilon:\,d\ge\delta} E_\theta(1-\phi)\le\beta .
+\]
+\begin{theorem}\label{th:rate}
+Fix $M,L,c$ with a nonempty class and take $R\ge M$. For $n$ independent visible studies as $n\to\infty$ and $\epsilon\to0$, the minimax separation for testing $d=0$ is of order
+\begin{equation}\label{eq:rate}
+ \max\{n^{-1/(2M)},\epsilon^{1/M}\}.
+\end{equation}
+The lower bound holds even observing $Z$. The upper bound uses only the first $M$ reruns. The constants need not be uniform in $M,L,c$. With known $\lambda$ one rerun suffices for the ordinary $n^{-1/2}$ rate when $\epsilon=0$.
+\end{theorem}
+
+\subsection{Fitting a ratio}
+
+For each $j=0,\ldots,M-1$, fit a single-trial candidate in (\ref{eq:res}) by finding the interval of $t\in[1,L]$ for which
+\[
+ \left|\frac1n\sum_{i=1}^n
+ \{tY_i(U_{ij}-U_{i,j+1})-(1-Y_i)U_{i,j+1}\}\right|
+ \le(1+L)\sqrt{\log(4M/\alpha)/(2n)} .
+\] Here $i$ indexes studies. Reject if the intervals have empty intersection. Appendix~\ref{app:rate} proves both bounds. This test is conservative in our numerical examples.
+
+\subsection{A nearly invisible search policy}
+
+Suppose an unsuccessful investigator can try again with probability $0<e<1$ at each step until reaching the cap. The budget is geometric with censoring at $M$, with polynomial
+\begin{equation}\label{eq:geo}
+ F_e(z)=(1-e)\sum_{k=1}^{M-1}e^{k-1}z^k+e^{M-1}z^M.
+\end{equation}
+Without the cap this would give the same failure curve at equal visibility as a single trial with visibility ratio $1/(1-e)$. The difference under censoring is $e^M z^M(1-z)/(1-ez)$. This explains why detection becomes difficult so rapidly. Even with $Z$ observed, when $1/(1-e)\le L$, the number of studies needed for the errors in Theorem~\ref{th:rate} satisfies
+\begin{equation}\label{eq:n}
+ n\ \ge\ 2(1-\alpha-\beta)^2(1-e)/(e^{2M}s_M),
+\end{equation}
+where $s_M=(1-1/(2M))^{2M-1}/(2M)$. For small $e$, the same difference can be cancelled exactly by an appropriate transfer of probability from budget one to budget two, yielding the second part of the rate.
+
+At $M=2$ this construction assigns second attempts with probability $e/(1-ez)$, increasing with difficulty. The obstruction persists for arbitrarily many reruns. It also persists if one observes the retained seed and its full output under a policy that stops on first success and otherwise reports the last trial. Conditional on the outcome class and study, that trial has exactly the original one-draw law restricted to the class. This follows by conditioning on the index retained. The other restrictions involve only the independent trials before it. Use the same conditional trial mechanism and visible baseline distribution in both models. A record of the first attempt alongside a later success, by contrast, can reveal a retry directly.

@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+\multicolumn{7}{@{}l}{\textit{A. Counts by total failures}} \\
+Archive & $t=1$ & $t=2$ & $t=3$ & $t=4$ & $t=5$ & $h$ \\
+One & (658,57) & (1050,219) & (1359,462) & (1814,869) & (2809,1977) & 3584 \\
+Retry & (788,38) & (1266,118) & (1665,285) & (2327,679) & (3348,1671) & 2791 \\
+\addlinespace[1em]
+\multicolumn{7}{@{}l}{\textit{B. Inclusive $p$-values in each archive}} \\
+Archive & Cross & Trend & Both & $p_2$ & $p_3$ & $p_5$ \\
+One & 0.3921 & 0.1091 & 0.2182 & 0.0944 & $>0.9999$ & $>0.9999$ \\
+Retry & 0.8678 & 0.1417 & 0.2834 & $5.90\times10^{-317}$ & $5.84\times10^{-95}$ & 0.7664 \\
+\addlinespace[1em]
+\multicolumn{7}{@{}l}{\textit{C. Percentage rejecting in repeated samples}} \\
+Law & $\lambda$ & Cross & Trend & Both & Known & Ceiling 3 \\
+One & 2 & 4.76 & 5.00 & 4.31 & 4.77 & 0.00 \\
+Retry & 2 & 25.91 & 72.68 & 62.51 & 100.00 & 100.00 \\
+One & 3 & 5.01 & 4.52 & 4.52 & 5.05 & 4.96 \\
+\bottomrule
+\end{tabular}

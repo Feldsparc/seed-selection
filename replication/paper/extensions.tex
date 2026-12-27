@@ -1,0 +1,55 @@
+\section{What additional records can buy}\label{sec:logging}
+
+\subsection{Sampling first attempts}
+
+Suppose $m$ of the $n$ visible studies, sampled uniformly independently of all outcomes and features, have an authenticated first outcome $Y_1$. Recording it changes neither conduct nor inclusion. A conversion is a first failure followed by a retained success. Under one trial a conversion is impossible. Even with no usable reruns, one can reject on any conversion without spending any of the type I error allowance.
+
+Let $\kappa=E_H[Z(1-Z)]$. For common independent budgets, conditional on visibility and $z$, the probability of a conversion is
+\begin{equation}\label{eq:log}
+ \lambda\{z-F(z)\}/D(z)\ \ge\ d z(1-z).
+\end{equation}
+Every final failure starts as a failure and every conversion has the inclusion probability of a success. Also $F(z)\le(1-d)z+dz^2$ and $D(z)\le\lambda$. The bound works study by study even with varying ratios at least one. It needs no cap. Conditional on the sampled indices the studies remain independent, so the chance of missing every conversion is at most $\exp(-m\kappa d)$. In particular, the relevant dispersion for this rule is a scalar. The midpoint design in Section~\ref{sec:numerics} has $\kappa=683/4096$, much larger than the eigenvalues in Section~\ref{sec:rate}.
+
+\begin{theorem}\label{th:logs}
+Under Theorem~\ref{th:rate} with fixed $R\ge M$, unknown common ratio and $\epsilon=0$, the minimax separation with $0\le m\le n$ logged studies is of order
+\begin{equation}\label{eq:logs}
+ \min\{n^{-1/(2M)},(m+1)^{-1}\}.
+\end{equation}
+For each fixed known ratio replace $n^{-1/(2M)}$ by $n^{-1/2}$. For unknown common ratio and $\epsilon\to0$, suppose some visible law satisfies (\ref{eq:thick}) strictly. Then the order is
+\begin{equation}\label{eq:adapt}
+ \min\left\{\max\{n^{-1/(2M)},\epsilon^{1/M}\},
+            \max\{(m+1)^{-1},\epsilon\}\right\}.
+\end{equation}
+The constants are uniform in $m$. The tests need no knowledge of $\epsilon$.
+\end{theorem}
+
+With independent budgets, logging all first results gives order $1/n$. The order starts to improve on reruns alone once $m$ grows faster than $n^{1/(2M)}$ for unknown relative visibility, or $\sqrt n$ for known visibility. The tiny eigenvalues in Section~\ref{sec:rate} preclude reading a finite crossover from these rates. Dependence creates a further difficulty. A budget change confined to studies that always succeed leaves no trace even with complete first records. Appendix~\ref{app:logs} proves the theorem.
+
+\paragraph{Recording errors.}
+If each logged record independently signals a false conversion with probability 0.005 under one trial, the probability of at least one among 14 is already 0.0678. With independent recording errors and a defensible upper bound $\eta$ on the probability of misclassifying a conversion indicator, use the upper tail of a binomial count with parameters $m,\eta$. This dominates the null count by coupling. Allocate separate error allowances to that test and the rerun test, summing to at most $\alpha$. Appendix~\ref{app:logs} gives a power bound. Unknown error rates, outcome-dependent logging or changes of endpoint can invalidate this guarantee.
+
+\subsection{A documented limit on preferential inclusion}\label{sec:ceiling}
+
+An auditor may know that success increases the chance of inclusion by at most $L$ while doubting that the ratio is common. Retain the independent studies, comparable reruns and inclusion rule conditional on the study and outcome. For $R\ge1$ and $\Gamma\ge1$ compute
+\begin{equation}\label{eq:ceil}
+ p_\Gamma=\Pr\left(\sum_{t=1}^R W_t\le h\right),
+ \qquad W_t\sim{\rm Bin}\left(m_t,\frac{t}{t+\Gamma(R+1-t)}\right)
+\end{equation}
+independently, fixing the totals but leaving $h$ free. With study-specific ratio $\lambda_i$ and preselection failure curve $F$, the apparent ratio at $0<z<1$ is
+\[
+ \rho_i(z)=\lambda_i z\{1-F(z)\}/\{(1-z)F(z)\}.
+\]
+At total $t$ the probability of an archived failure conditional on the study is the probability in (\ref{eq:ceil}) with $\Gamma$ replaced by $\rho_i(z)$. When each apparent ratio is at most $\Gamma$, coupling with common uniforms makes the observed count stochastically at least as large as the reference sum. Thus $p_\Gamma$ is valid, also after averaging over studies. In particular $p_L$ tests one trial. This test has at most nominal power whenever the search mechanism also satisfies the apparent limit. For instance, at equal visibility (\ref{eq:geo}) with $e=0.4$ has apparent ratio at most $5/3$.
+
+The next result inverts a pointwise bound over all baselines. Our sharpness claim concerns this envelope.
+
+\begin{proposition}\label{prop:ceiling}
+Suppose the budget is common, independent and capped at $M$, and each $\lambda_i\le L$. On a fixed finite grid in $[1,\infty)$ let $\Gamma_-$ be the largest ratio with $p_\Gamma\le\alpha$, defaulting to 1. Set $q=\max\{1,\Gamma_-/L\}$. A lower confidence limit for $d$ with coverage at least $1-\alpha$ is
+\begin{equation}\label{eq:limit}
+ d_-=\frac{q-1}{\Omega_M(q)},\qquad
+ \Omega_M(q)=\max_{0\le z\le1}
+ \left\{q+\sum_{j=1}^{M-2}z^j-(q-1)z^{M-1}\right\}.
+\end{equation}
+\end{proposition}
+
+For $M=2$, $\Omega_M(q)=q$. For $M\ge3$ the maximum is $M-1$ if $q\le M/2$, and occurs at a unique interior stationary point otherwise. Appendix~\ref{app:ceiling} proves both statements and coverage. A common independent budget is essential to this interpretation of the bound. Set the ceiling externally. Combining this test with tests that fix $h$ requires size control.

@@ -1,0 +1,116 @@
+\section{Proof of Theorem~\ref{th:thresholds}}\label{app:ident}
+\subsection{Polynomial restrictions}
+To test no search set $G(z)=z$. The numerator $Q(z)$ vanishes at 0 and 1 and has degree at most $M+1$. If $d>0$ it is nonzero. When $t\ne\lambda$ the product has the highest degree, and at equality the numerator is $\lambda(F-z)$. With $R\ge M$ we can combine the first $M$ restrictions using the coefficients of $P(z)=Q(z)/\{z(1-z)\}$. The result is
+\[
+  \int z(1-z) P(z)^2/D(z)\,dH(z)>0
+\]
+because a nonzero polynomial of degree at most $M-1$ cannot vanish at every interior support point. This excludes every no-search representation.
+
+For unrestricted candidates the numerator in (\ref{eq:res}) can have degree $2M$. However, its coefficients above degree $M$ all have the same weak sign, and its constant coefficient is zero. There are at most $M$ sign changes after dropping zero coefficients. If nonzero, the polynomial has at most $M$ positive roots with multiplicities by Descartes' rule of signs. One root is 1. Multiply by the linear factors of its interior sign-changing roots, once each. This takes degree at most $M-1$, permitted for $R\ge2M-1$. The integrand then has constant weak sign, is nonzero at some interior support point and vanishes at the endpoints. That contradicts (\ref{eq:res}). Finally, an identically zero numerator forces $t=\lambda$ by the highest degree term of $FG$, and then $F=G$.
+
+\subsection{Why one fewer can fail}\label{sec:lower}
+
+We use a simple reweighting device. Start with $H$ of density proportional to $(z-a)(b-z)$ on $[a,b]\subset(0,1)$ with $a<b$, zero elsewhere. Suppose a finite vector of continuous functions $\boldsymbol{\phi}$ including 1 varies continuously in the uniform norm and is linearly independent at an initial parameter. Any continuously varying target moment vector $\mathbf{u}$ initially equal to $\int\boldsymbol{\phi}\,dH$ is attainable locally, provided the constant target stays 1. Indeed, the Gram matrix $W=\int\boldsymbol{\phi}\boldsymbol{\phi}^\top dH$ remains invertible. The density
+\[
+  1+\boldsymbol{\phi}^\top W^{-1}\left(\mathbf{u}-\int\boldsymbol{\phi}\,dH\right)
+\]
+relative to $H$ integrates to one, matches $\mathbf{u}$ and stays positive by uniform continuity. Multiplying by the original density preserves continuity on $[0,1]$ and positivity on $(a,b)$.
+
+\paragraph{Detection.}
+Set $R=M-1$. Use a searching law with $\lambda=1$ and compare it with a single trial under $t=1/(1-e)$ for small $e>0$. Choose $F(1)=1$ with $F(0)=0$ so that
+\begin{equation}\label{eq:orth}
+ (1-ez)F(z)-(1-e)z
+ \quad\text{is orthogonal to }1,z,\ldots,z^{M-2}\text{ under }H .
+\end{equation}
+At $e=0$ a homogeneous solution of this linear system has the form $z(1-z)S(z)$ with $\deg S\le M-2$. Testing against $S$ forces zero. The inverse therefore stays bounded near zero. The polynomial (\ref{eq:geo}) leaves residual $e^M z^M(1-z)$ in (\ref{eq:orth}). Correcting its coefficients by $O(e^M)$ gives the exact solution. All coefficients of powers 1 through $M$ stay positive since the smallest is of order $e^{M-1}$.
+
+For the single-trial law match $A_0,\ldots,A_R,B_R$ from the searching law by reweighting. The relevant functions are the powers through $R$ and $z^R z/\{t+(1-t)z\}$. Initially they are the powers through $R+1$, with matching moments. By (\ref{eq:orth}) both laws satisfy $tB_j+(1-t)B_{j+1}=A_{j+1}$ for $0\le j<R$. Backward substitution matches all remaining moments. This proves failure at $M-1$ and hence at every smaller $R$.
+
+With exactly $M-1$ distinct interior nodes replace the orthogonality equations by pointwise zeros at the nodes. At $e=0$ the same factorisation forces the homogeneous polynomial to vanish. The same correction of (\ref{eq:geo}) gives positive coefficients and the two response curves now agree at every node. We can keep the same $H$ and grant the auditor $Z$. Endpoint atoms change nothing.
+
+\paragraph{Recovering the amount.}
+Now set $R=2M-2$. Start with $1<\lambda<L$ and a strictly positive budget vector. For nearby $t$ solve for the coefficients of $G$ by imposing $G(0)=0$, $G(1)=1$ and
+\[
+ \int z^j\{tg(z)-[1+(t-1)g(z)]G(z)\}\,dH=0,\qquad 0\le j\le M-2.
+\]
+The same homogeneous argument with positive weight $1+(t-1)g$ proves invertibility. At $t=\lambda$ the solution is $F$, so positivity persists locally. We can ensure that the coefficient of $z$ changes with $t$. At the limiting starting law $F=z$, differentiating these equations at $t=\lambda$ yields $\partial_t G=z(1-z)/\lambda$ by substitution and uniqueness. The derivative depends continuously on the initial vector because the system remains nonsingular there. Choose a strictly positive starting vector sufficiently close to that limit.
+
+Use reweighting to match $A_0,\ldots,A_R$ and $B_{R-M+1},\ldots,B_R$. A linear dependence among the candidate functions would give the polynomial identity $A E_t+C G=0$ with $\deg A,\deg C\le R$ and $C$ divisible by $z^{R-M+1}$. Since $E_t$ and $G$ are coprime, $C$ is a multiple of $E_t$. The latter has degree $M$ and nonzero constant term. The quotient has degree at most $R-M$ and must vanish to order at least $R-M+1$ at zero, forcing $C=A=0$. The reweighting device applies. Both tables satisfy the candidate restrictions through $M-2$, so the remaining $B_j$ agree by backward substitution using $E_t(0)=t$. This proves the second lower bound and completes Theorem~\ref{th:thresholds}.
+
+\section{Proof of Theorem~\ref{th:rate}}\label{app:rate}
+\subsection{Upper bound with a fitted visibility ratio}
+
+Write $\Delta_j(t)$ for (\ref{eq:res}) with $G=z$, $0\le j<M$, using the actual law. For any fixed $J\ge L$ let
+\[
+ C_J=\frac{c}{2^{M+1} L\sqrt M\,J(M+1)}.
+\]
+We claim that, for every $1\le t\le J$,
+\begin{equation}\label{eq:signal}
+ \max_j|\Delta_j(t)|\ \ge\ C_J(d-\epsilon)_+^M-JL\epsilon .
+\end{equation}
+First use the common reference $\mathbf{b}$ and write $d_0=1-b_1$. With $a=1-\lambda/t$, the coefficient of $z$ in $Q/t=(1-az)F-(1-a)z$ is $a-d_0$. If $a<d_0/2$ its magnitude exceeds $d_0/2$. Otherwise for $d_0>0$ evaluate at $1/a$ to get $-(1-a)/a$. Since there are at most $M+1$ terms, some coefficient has magnitude at least $(1-a)a^M/(M+1)\ge d_0^M/[2^M J(M+1)]$. This last bound holds in both cases, trivially also at zero. As $Q=z(1-z)P$, the coefficient vector of $P$ has Euclidean norm at least half that bound. The vector of residuals is this coefficient vector multiplied by $E_H[Z(1-Z)\mathbf{v}\mathbf{v}^\top/D]$, whose smallest eigenvalue is at least $c/L$. Conversion to the maximum norm costs at most $\sqrt M$.
+
+Changing $\mathbf{b}$ to $\mathbf{b}_z$ changes the failure probability before visibility by at most $\epsilon$ because $z^k\in[0,1]$. The derivative of $F/D$ with respect to $F$ is $\lambda/D^2\le L$. Holding visible $H$ fixed, the residual changes by at most $JL\epsilon$, proving (\ref{eq:signal}).
+
+Estimate each residual by the sample average of
+\[
+  tY(U_j-U_{j+1})-(1-Y)U_{j+1}.
+\]
+The summands lie in $[-1,L]$ for $t\in[1,L]$ and are affine in $t$. By Hoeffding's inequality and a union bound at the two endpoints, with probability at least $1-\eta$ all deviations are bounded uniformly by
+\[
+ \xi_\eta=(1+L)\sqrt{\log(4M/\eta)/(2n)}.
+\]
+Reject if no $t\in[1,L]$ makes every empirical residual at most $\xi_\alpha$ in magnitude. Under the null $t=\lambda$ works at the population level. Under search it suffices that the right side of (\ref{eq:signal}) with $J=L$ exceed $\xi_\alpha+\xi_\beta$. This proves the upper bound. With known ratio use only $j=0$, $t=\lambda$ and $R=1$. For common $\mathbf{b}$, $z-F(z)\ge d z(1-z)$ and $\Delta_0(\lambda)=E_H[\lambda(F-Z)/D]\le-cd$.
+
+\subsection{Lower bounds}\label{sec:hard}
+
+Fix any admissible visible $H$. Compare one trial at ratio $1/(1-e)\le L$ to (\ref{eq:geo}) at equal visibility. The uncensored geometric budget would give exactly the single-trial visible failure curve $g_0(z)=(1-e)z/(1-ez)$. Censoring at $M$ leaves
+\[
+ F_e(z)-g_0(z)=\frac{e^M z^M(1-z)}{1-ez}.
+\]
+Even given $Z$, reruns add no information for this pair. The conditional Kullback--Leibler divergence from alternative to null is bounded by the chi-squared divergence
+\begin{equation}\label{eq:chi}
+ \frac{[F_e(z)-g_0(z)]^2}{g_0(z)[1-g_0(z)]}
+ =\frac{e^{2M}z^{2M-1}(1-z)}{1-e},
+\end{equation}
+with zero at either endpoint. Let $s_M=(1-1/(2M))^{2M-1}/(2M)$ be the maximum of the factor in $z$. A test with the stated errors must separate rejection probabilities by at least $1-\alpha-\beta$. Additivity of divergence and Pinsker's inequality require (\ref{eq:n}).
+Here $d=e$. For any fixed known ratio $\lambda$, compare one trial with $F(z)=z-dz(1-z)$ at the same ratio and visible law. Substituting both visible curves, the conditional chi-squared divergence becomes
+\[
+ \lambda d^2 z(1-z)/D(z)^2\le Ld^2/4 ,
+\]
+where $D$ uses the alternative. Thus separation below a small constant times $n^{-1/2}$ is impossible even observing $Z$.
+
+For the dependence lower bound move mass
+\begin{equation}\label{eq:transfer}
+  \tau(z)=e^M z^{M-1}/(1-ez)
+\end{equation}
+from budget one to budget two in (\ref{eq:geo}). For $0<e\le1/2$ this is feasible since $\tau(z)\le 2e^M\le1-e$. The transfer decreases failure by $z(1-z)\tau(z)$, cancelling the entire difference. With $e=(\epsilon/2)^{1/M}$ sufficiently small the budget perturbation is within $\epsilon$ everywhere and $d\ge e$. All observations now agree exactly with a no-search law. Taking the harder of the two lower bounds proves Theorem~\ref{th:rate}.
+
+\section{Proof of Proposition~\ref{prop:conditional}}\label{app:conditional}
+
+Let $a_t,f_t$ denote the expectations of the two empirical cell quantities in Section~\ref{sec:conditional} and put $a_*=\sum_t a_t$, $f_*=\sum_t f_t$. For the actual response curve $g$,
+\[
+ a_*=\frac{R}{R+1}E_H[g(Z)(1-Z)]\ge\frac{Rc}{(R+1)L}.
+\]
+Indeed $g(z)\ge z^M/L$ and (\ref{eq:thick}) bounds $E_H[Z^{2M-1}(1-Z)]$ from below. Also $f_*=R E_H[Z(1-g(Z))]/(R+1)$. As $g(z)\le z$, $r_*=f_*/a_*$ lies between 1 and $J=L/c$. Using the factorial ratios at $T=t$ gives
+\[
+ \Delta_j(r_*)=\frac{R+1}{R-j}\sum_{t=1}^R
+ \frac{{t-1\choose j}}{{R\choose j}}\,(r_* a_t-f_t),
+ \qquad r_* a_t-f_t=\frac{\sum_s(a_t f_s-a_s f_t)}{a_*}.
+\]
+Consequently the largest absolute population cross-product is at least
+\[
+ \frac{a_*}{R^2(R+1)}
+ \big\{C_J(d-\epsilon)_+^M-JL\epsilon\big\}
+\]
+whenever the expression is positive. With probability at least $1-\eta$ every cell differs from its expectation by at most $\sqrt{\log(4R/\eta)/(2n)}$ by Hoeffding's inequality. Each cross-product changes by at most four times this amount.
+
+For the null reference distribution, fix any feasible margins $\mathbf{m},h$. For $s\ne t$ let $\boldsymbol{\delta}$ add one to cell $s$ and subtract one from cell $t$. Adjacent probabilities in (\ref{eq:conditional}) give, for any function $\varphi$,
+\[
+ E_0[\widehat a_s\widehat f_t \varphi(\mathbf{X})]
+ =E_0[\widehat a_t\widehat f_s \varphi(\mathbf{X}+\boldsymbol{\delta})] .
+\]
+Impossible moves have multiplier zero. Take $\varphi=\widehat V_{st}$ and subtract $E_0[\widehat a_t\widehat f_s \varphi(\mathbf{X})]$. Changing the two counts by one changes $\varphi$ by at most $4/n$. Thus $E_0\widehat V_{st}^2\le4/n$ for all margins. A union bound puts the null probability of exceeding or equalling $u/\sqrt n$ at most $4{R\choose2}/u^2$.
+
+Choose $u$ large enough that this last bound is at most $\alpha$ for enumeration, or at most $\beta/(2S)$ for simulation. In the latter case no simulated statistic reaches the threshold with probability at least $1-\beta/2$. The population bound and concentration with $\eta=\beta/2$ put the observed statistic above the threshold with probability at least $1-\beta/2$ for a sufficiently large separation constant. This proves the proposition.
+\hfill$\square$

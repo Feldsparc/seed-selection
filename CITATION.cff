@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the working paper by title and edition and the replication software by version."
+type: software
+title: "Replication materials for Can reruns distinguish seed search from selective publication?"
+authors:
+  - name: "Feldsparc"
+version: "1.0.0"
+repository-code: "https://github.com/Feldsparc/seed-selection"
+license: MIT

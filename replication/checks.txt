@@ -1,0 +1,28 @@
+detect 2 0.105263 0.0001736
+detect 3 0.0997694 1.438e-06
+detect 4 0.100009 1.207e-08
+detect 5 0.0999996 1.008e-10
+recover 2 6.44167e-06 1.96e-06
+recover 3 5.79673e-07 1.655e-07
+recover 4 2.56795e-06 3.726e-07
+infeasible 5 100000 -0.839054
+infeasible 5 1000000 -0.0195286
+recover 5 8.2809e-09 8.098e-10
+necessary n 2 0.1 96000
+necessary n 2 0.2 5334
+necessary n 3 0.1 15116544
+necessary n 3 0.2 209952
+necessary n 5 0.1 261343947661
+necessary n 5 0.2 226861066
+necessary n 20 0.1 1087113805479176037798225486476056875736049
+necessary n 20 0.2 878865996717792293605150097474
+M=3 edge=False eigenvalue (0.00023107,0.00023108]
+M=5 edge=False eigenvalue (2.4987e-07,2.4988e-07]
+M=5 edge=True eigenvalue (2.6118e-14,2.6119e-14]
+M=20 edge=False eigenvalue (7.1796e-31,7.1797e-31]
+conditional null rejection fractions, totals (3,4,5), h=6: 2242/61777 3269/123554 1027/61777
+conditional sampler max error vs exact law: 0.002355
+score and residual checks: 121
+greedy matching failure range 0.333333 0.974680
+matching: 0 0 0 0 12171 7885 7885 46057 expected visible failure 0.647870
+matching: 0.4 8027 6333 2601 13386 9135 6534 50287 expected visible failure 0.488200

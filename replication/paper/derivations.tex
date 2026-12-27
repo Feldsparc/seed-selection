@@ -1,0 +1,27 @@
+\section{Proof of Theorem~\ref{th:logs}}\label{app:logs}
+
+Each conditional chance of a retry opportunity is at least $(d-2\epsilon)_+$. Apply (\ref{eq:log}) with this value. Since $\kappa\ge c$, the probability of missing all conversions is at most $\exp\{-mc(d-2\epsilon)_+\}$. Reject on a conversion or rejection by the corresponding level-$\alpha$ rerun test in Theorem~\ref{th:rate}. This gives the upper bounds, using just the latter test at $m=0$.
+
+For the lower bounds grant the auditor $Z$ and fix the sampled indices. For the geometric pair in Appendix~\ref{app:rate}, the probabilities of $(Y_1,Y)=(0,0),(1,0),(1,1)$ given visibility and $z$ are
+\[
+ (1-z,z-F_e,F_e)\qquad\text{and}\qquad(1-g_0,0,g_0).
+\]
+Since $g_0\le F_e\le z$, their total variation is $z-g_0=ez(1-z)/(1-ez)\le e$. Fresh trials have the same law given $z$. Product subadditivity on the $m$ logs and Pinsker's inequality with (\ref{eq:chi}) on the remaining studies bound total variation by
+\[
+ me+\sqrt{(n-m)e^{2M}s_M/\{2(1-e)\}}.
+\]
+This also bounds the distance after mixing over sampled sets. For $e$ a sufficiently small constant times (\ref{eq:logs}), the bound is below $1-\alpha-\beta$. For known $\lambda$ use the two-attempt mixture of Appendix~\ref{app:rate}. Both diagonal masses decrease under search, so the logged distance is the conversion probability, at most $Ld/4$. The unlogged divergence is at most $Ld^2/4$. The same argument gives the known-ratio rate.
+
+For imperfect independence, applying the transfer (\ref{eq:transfer}) replaces $F_e$ by $g_0$ in the first triple. The logged distance stays the same while the unlogged laws agree. Taking $e$ a sufficiently small constant times $\min\{\epsilon^{1/M},1/(m+1)\}$ gives a second lower bound. Finally mix a fixed small mass $r>0$ at zero into a strictly admissible visible law. Its dispersion matrix is scaled by $1-r$, preserving (\ref{eq:thick}) for small $r$. Include all studies and offer a second attempt only at zero, with probability $\epsilon$ there. Then $d=r\epsilon$ but the observed law including the logs is exactly the one-trial law. This last construction uses the freedom to choose the baseline law. Writing $a_1=n^{-1/(2M)}$, $a_2=\epsilon^{1/M}$ and $a_3=1/(m+1)$, these bounds give $\max\{\min(a_1,a_3),\min(a_2,a_3),\epsilon\}$, equal to (\ref{eq:adapt}) since $a_2\ge\epsilon$.
+
+For the recording error qualification, let $a>0$ be the logged test's level, $m>0$ and $k=\max\{1,\lceil m\eta/a\rceil\}$. The reference upper tail at $k$ is at most $a$ by Markov's inequality. Under search the count has mean at least $\mu=m\{\kappa(d-2\epsilon)_+-\eta\}$. Independent records with $\mu\ge 2k$ have probability at most $\exp(-\mu/8)$ of a count below $k$ by the multiplicative Chernoff bound. This is a sufficient condition only.
+
+\section{Proof of Proposition~\ref{prop:ceiling}}\label{app:ceiling}
+
+For $d<1$, $F(z)\ge(1-d)z+dz^M$. Thus $\rho_i(z)/L$ is bounded above by
+\[
+ \Psi_M(d)=\max_{0\le z\le1}\frac{1+d\sum_{j=1}^{M-1}z^j}{1-d+dz^{M-1}}.
+\]
+This envelope is sharp by placing all retry mass at $M$, using $\lambda_i=L$ and approaching a maximising baseline from the interior. Clearing the positive denominator gives $\Psi_M(d)\le q$ exactly when $d \Omega_M(q)\le q-1$. For $M=2$ the maximand in (\ref{eq:limit}) is linear. Otherwise its derivative divided by $z^{M-2}$ decreases strictly from infinity to $(M-1)(M/2-q)$, proving the stated cases.
+
+If $d_->d$ then $d<1$, $q>1$ and $L\Psi_M(d)\le\Gamma_-$. The lower tail in (\ref{eq:ceil}) increases weakly with $\Gamma$. Hence $p_{L\Psi_M(d)}\le\alpha$, an event of probability at most $\alpha$ at the true law. This proves coverage.

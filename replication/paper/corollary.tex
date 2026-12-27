@@ -1,0 +1,7 @@
+\begin{corollary}\label{cor:consistency}
+Under Theorem~\ref{th:thresholds}, with fixed $R\ge2M-1$, minimise the maximum absolute difference between observed cell proportions and model probabilities over the budget simplex, ratio interval and all baseline laws on $[0,1]$. At each true law, every sequence of global minimisers recovers the budget and ratio almost surely.
+\end{corollary}
+
+\begin{proof}
+For fixed budget and ratio, the tables form the convex hull of a continuous curve indexed by $z$. Since the $2(R+1)$ entries sum to one, Carath\'eodory's theorem allows at most $2(R+1)$ atoms. This gives a compact parameter space with a continuous table map. The minimum tends to zero by the law of large numbers. Any subsequential limit of minimisers therefore reproduces the true table. The proof of Theorem~\ref{th:thresholds} requires the support condition only on the true law. Hence all limits have the true budget and ratio. Convergence of the fitted baseline law is not asserted.
+\end{proof}
